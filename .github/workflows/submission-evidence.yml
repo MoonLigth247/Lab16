@@ -1,0 +1,110 @@
+name: capture-submission-evidence
+on:
+  push:
+    branches: [fix/submission-evidence]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Capture full tee evidence at original commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$out"
+          {
+            printf 'Environment: GitHub Actions runner (not student computer)\n'
+            printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            java -version
+            mvn -version
+          } 2>&1 | tee "$out/versions.txt"
+          capture() {
+            local logfile="$1" ref="$2"; shift 2
+            local wt="$RUNNER_TEMP/lab16-$ref"
+            git worktree add --detach "$wt" "$ref"
+            (
+              cd "$wt"
+              printf 'Commit: %s\n' "$(git rev-parse HEAD)"
+              printf 'Command: %s\n' "$*"
+              "$@"
+            ) 2>&1 | tee "$out/$logfile"
+            local rc=${PIPESTATUS[0]}
+            if [[ "$logfile" == mvn-verify-start.txt || "$logfile" == mvn-verify-fixed.txt ]]; then
+              [[ -f "$wt/target/site/jacoco/jacoco.csv" ]]
+              suffix=start
+              [[ "$logfile" == mvn-verify-fixed.txt ]] && suffix=fixed
+              cp "$wt/target/site/jacoco/jacoco.csv" "$out/jacoco-$suffix.csv"
+            fi
+            git worktree remove --force "$wt"
+            return "$rc"
+          }
+          capture mvn-verify-start.txt b7a10ce mvn -B -ntp clean verify
+          capture pit-start.txt b7a10ce mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
+          set +e
+          capture mvn-test-red.txt 32e3334 mvn -B -ntp clean test
+          red_rc=$?
+          set -e
+          test "$red_rc" -ne 0
+          grep -Eq 'Failures: [1-9]' "$out/mvn-test-red.txt"
+          capture mvn-verify-fixed.txt 489b5e1 mvn -B -ntp clean verify
+          capture pit-before.txt 29e7312 mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
+          capture pit-after.txt ec8583a mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
+      - name: Attempt actual direct push of an empty commit to protected main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          before=$(git rev-parse origin/main)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          wt="$RUNNER_TEMP/lab16-direct-push-probe"
+          git worktree add --detach "$wt" "$before"
+          cd "$wt"
+          git commit --allow-empty -m "test: branch protection direct push probe"
+          out="$GITHUB_WORKSPACE/results"
+          set +e
+          {
+            printf 'Environment: GitHub Actions runner; GITHUB_TOKEN with contents:write\n'
+            printf 'Main before: %s\n' "$before"
+            printf 'Command: git push origin HEAD:refs/heads/main\n'
+            git push origin HEAD:refs/heads/main
+          } 2>&1 | tee "$out/direct-push-attempt.txt"
+          rc=${PIPESTATUS[0]}
+          set -e
+          after=$(git ls-remote origin refs/heads/main | cut -f1)
+          printf 'Exit code: %s\nMain after: %s\n' "$rc" "$after" | tee -a "$out/direct-push-attempt.txt"
+          cd "$GITHUB_WORKSPACE"
+          git worktree remove --force "$wt"
+          test "$rc" -ne 0
+          test "$before" = "$after"
+          grep -Eqi 'GH013|GH006|repository rule|protected branch|pull request|rule violations' "$out/direct-push-attempt.txt"
+          mv "$out/direct-push-attempt.txt" "$out/direct-push-rejected.txt"
+      - name: Save captured evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: submission-evidence
+          path: results/
+      - name: Commit evidence on submission branch
+        if: success() && github.ref == 'refs/heads/fix/submission-evidence'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f results/
+          if ! git diff --cached --quiet; then
+            git commit -m "test: capture real full Maven and branch protection evidence"
+            git push origin HEAD:refs/heads/fix/submission-evidence
+          fi
