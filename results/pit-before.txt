@@ -1,0 +1,10 @@
+# PIT BEFORE — verified GitHub Actions job log excerpts
+# Workflow: https://github.com/MoonLigth247/Lab16/actions/runs/50535209363
+# Commit: 29e7312e75b70d0980a46fa68e78172ad70bb5ef
+# Run command: mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
+# Genuine log excerpt; not a local tee capture.
+2026-12-19T20:21:36.3637601Z >> Line Coverage (for mutated classes only): 18/18 (100%)
+2026-12-19T20:21:36.3638122Z >> Generated 31 mutations Killed 31 (100%)
+2026-12-19T20:21:36.3638436Z >> Mutations with no coverage 0. Test strength 100%
+2026-12-19T20:21:36.3640023Z [INFO] BUILD SUCCESS
+2026-12-19T20:21:36.3640911Z [INFO] Finished at: 2026-12-19T20:21:36Z
