@@ -41,7 +41,7 @@ GitHub Actions [улаан CI](https://github.com/MoonLigth247/Lab16/actions/run
 
 | Үе | Generated | Killed | Score | Бодит нотолгоо |
 |---|---:|---:|---:|---|
-| Засвар, BVA тестийн дараа (PR #2 эхлэхэд) | 31 | 31 | **100%** | [PIT CI run](https://github.com/MoonLigth247/Lab16/actions/runs/50535209363), [pit-before.txt](results/pit-before.txt) |
+| PR #2 эхлэхэд | 31 | 31 | **100%** | [PIT baseline CI](https://github.com/MoonLigth247/Lab16/actions/runs/50535209363), [pit-before.txt](results/pit-before.txt) |\n| PR #2 дахин шалгахад | 31 | 31 | **100%** | [PIT follow-up CI](https://github.com/MoonLigth247/Lab16/actions/runs/50535262650), [pit-after.txt](results/pit-after.txt) |
 
 `PIT` STRONGER mutators-тай ажилласан; `SURVIVED 0`, `NO_COVERAGE 0`.
 Багшийн зааврын тусгай нөхцөлийн дагуу 100% болсон үед нэмэлт тестээр
