@@ -1,0 +1,16 @@
+Student-supplied terminal output (not independently captured with tee).
+$ mvn clean verify
+[INFO] Scanning for projects...
+[INFO] Building lab16-final 1.0
+[INFO] You have 0 Checkstyle violations.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] Running mn.edu.must.sqat.TicketPricingBoundaryTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.458 s -- in mn.edu.must.sqat.TicketPricingBoundaryTest
+[INFO] Running mn.edu.must.sqat.TicketPricingTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in mn.edu.must.sqat.TicketPricingTest
+[INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+[INFO] Total time:  5.363 s
+[INFO] Finished at: 2026-12-20T04:54:35+08:00
