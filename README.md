@@ -2,15 +2,15 @@
 
 **Овог нэр:** Н.Мөнхбаяр  
 **Оюутны код:** B242270058  
-**Java:** Eclipse Adoptium Temurin 17.0.21.1  
-**Maven:** Apache Maven 3.9.15  
+**Java (local `java -version`):** OpenJDK 21.0.13.1 (Debian)  
+**Maven:** Apache Maven 3.9.9 (Temurin Java 17.0.21.1)  
 **Хичээл:** F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)  
 **GitHub хэрэглэгч:** MoonLigth247  
 **Төсөл:** `TicketPricing` — кино тасалбарын нас, weekend, groupSize дээр суурилсан үнийн логик.
 
-> Дээрх Java/Maven хувилбар нь [results/versions.txt](results/versions.txt)-д
-> бодитоор бүртгэсэн GitHub Actions Linux runner-ийн хувилбар; оюутны хувийн компьютерийн
-> орчин гэж тэмдэглээгүй.
+Оюутны Debian 13 терминалын бодит гаралт: [versions-local.txt](results/versions-local.txt). Maven нь Java 17 ашиглаж байна. [versions.txt](results/versions.txt) нь өмнөх CI runner-ийн нотолгоо.
+
+Локал `mvn clean verify`: 45 tests, 0 failures, 0 errors, 0 skipped; Checkstyle 0 violations; JaCoCo checks passed; BUILD SUCCESS (2026-12-20 04:54:35 +08:00).
 
 ## 1. Test design (EP + BVA)
 
