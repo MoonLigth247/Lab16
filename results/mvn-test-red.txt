@@ -1,0 +1,15 @@
+# Verified GitHub Actions CI red run
+# Source: https://github.com/MoonLigth247/Lab16/actions/runs/50535084741
+# Job ID: 155930047483; commit: 32e3334a8adb4b9c41b61f2a71883b200e4981b0
+# Exact selected log lines (not a locally executed `mvn test` tee capture):
+2026-12-19T20:20:15.2549424Z [ERROR]   TicketPricingBoundaryTest.basePriceAtBoundaries:26 expected: <4000> but was: <10000>
+2026-12-19T20:20:15.2550280Z [ERROR]   TicketPricingBoundaryTest.basePriceAtBoundaries:26 expected: <5000> but was: <0>
+2026-12-19T20:20:15.2551159Z [ERROR]   TicketPricingBoundaryTest.finalPriceMatchesSpecification:52 expected: <5100> but was: <0>
+2026-12-19T20:20:15.2551816Z [ERROR]   TicketPricingBoundaryTest.finalPriceMatchesSpecification:52 expected: <4080> but was: <8925>
+2026-12-19T20:20:15.2552875Z [ERROR]   TicketPricingBoundaryTest.finalPriceMatchesSpecification:52 expected: <12000> but was: <10500>
+2026-12-19T20:20:15.2553842Z [ERROR]   TicketPricingBoundaryTest.finalPriceMatchesSpecification:52 expected: <12000> but was: <10500>
+2026-12-19T20:20:15.2554438Z [ERROR]   TicketPricingBoundaryTest.finalPriceMatchesSpecification:52 expected: <10200> but was: <8925>
+2026-12-19T20:20:15.2555044Z [ERROR] Tests run: 45, Failures: 7, Errors: 0, Skipped: 0
+2026-12-19T20:20:15.2580000Z [INFO] BUILD FAILURE
+2026-12-19T20:20:15.2588879Z [INFO] Total time:  4.764 s
+2026-12-19T20:20:15.2590732Z [INFO] Finished at: 2026-12-19T20:20:15Z
