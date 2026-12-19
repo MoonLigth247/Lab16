@@ -1,12 +1,16 @@
 # Лаб 16 — Эцсийн нэгтгэсэн даалгавар
 
+**Овог нэр:** Н.Мөнхбаяр  
+**Оюутны код:** B242270058  
+**Java:** Eclipse Adoptium Temurin 17.0.21.1  
+**Maven:** Apache Maven 3.9.15  
 **Хичээл:** F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)  
 **GitHub хэрэглэгч:** MoonLigth247  
 **Төсөл:** `TicketPricing` — кино тасалбарын нас, weekend, groupSize дээр суурилсан үнийн логик.
 
-> Илгээхээсээ өмнө оюутан өөрийн овог нэр, оюутны код, `results/versions.txt`-д
-> бүртгэгдсэн локал Java/Maven хувилбараа нэмж бөглөнө. Эдгээр хувийн мэдээллийг
-> GitHub профайлтай адилтган таамаглаагүй.
+> Дээрх Java/Maven хувилбар нь [results/versions.txt](results/versions.txt)-д
+> бодитоор бүртгэсэн GitHub Actions Linux runner-ийн хувилбар; оюутны хувийн компьютерийн
+> орчин гэж тэмдэглээгүй.
 
 ## 1. Test design (EP + BVA)
 
@@ -17,9 +21,9 @@
 Хүлээгдэх үр дүнг эх кодын Javadoc спецификациас тооцсон.
 
 **Тест-эхэлж урсгал:** `9871e56` дизайн commit → `32e3334` JUnit тест commit →
-GitHub Actions [улаан CI](https://github.com/MoonLigth247/Lab16/actions/runs/50535084741)
+GitHub Actions [улаан CI](https://github.com/MoonLigth247/lab16-sqat/actions/runs/50535084741)
 (45 tests, 7 failures) → гурван тусдаа засварын commit →
-[ногоон CI](https://github.com/MoonLigth247/Lab16/actions/runs/50535109693).
+[ногоон CI](https://github.com/MoonLigth247/lab16-sqat/actions/runs/50535109693).
 
 Анхны найман регрессийн тестийг устгаагүй; шинэ `TicketPricingBoundaryTest` нэмсэн.
 
@@ -33,34 +37,43 @@ GitHub Actions [улаан CI](https://github.com/MoonLigth247/Lab16/actions/run
 
 Нэг алдаа олон тестийг унагаж болно; долоон failing case нь гурван өөр кодын
 байрлал дахь алдааг илрүүлсэн. Эх сурвалж:
-[red CI workflow](https://github.com/MoonLigth247/Lab16/actions/runs/50535084741),
-[red CI log extract](results/mvn-test-red.txt).
+[red CI workflow](https://github.com/MoonLigth247/lab16-sqat/actions/runs/50535084741),
+[бүрэн дахин ажиллуулсан red tee лог](results/mvn-test-red.txt).
 Бүх засвар тусдаа, зөвхөн `src/main/`-ийг өөрчилсөн commit-уудтай.
 
 ## 3. PIT mutation testing
 
 | Үе | Generated | Killed | Score | Бодит нотолгоо |
 |---|---:|---:|---:|---|
-| PR #2 эхлэхэд | 31 | 31 | **100%** | [PIT baseline CI](https://github.com/MoonLigth247/Lab16/actions/runs/50535209363), [pit-before.txt](results/pit-before.txt) |\n| PR #2 дахин шалгахад | 31 | 31 | **100%** | [PIT follow-up CI](https://github.com/MoonLigth247/Lab16/actions/runs/50535262650), [pit-after.txt](results/pit-after.txt) |
+| Starter `b7a10ce` | 31 | 23 | **74%** | [pit-start.txt](results/pit-start.txt) |
+| PR #2 эхлэхэд | 31 | 31 | **100%** | [PIT baseline CI](https://github.com/MoonLigth247/lab16-sqat/actions/runs/50535209363), [pit-before.txt](results/pit-before.txt) |
+| PR #2 дахин шалгахад | 31 | 31 | **100%** | [PIT follow-up CI](https://github.com/MoonLigth247/lab16-sqat/actions/runs/50535262650), [pit-after.txt](results/pit-after.txt) |
 
-`PIT` STRONGER mutators-тай ажилласан; `SURVIVED 0`, `NO_COVERAGE 0`.
+`PIT` STRONGER mutators-тай ажилласан. Starter дээр 8 mutant устгагдаагүй, mutation score 74%; засвар ба BVA тестийн дараа `SURVIVED 0`, `NO_COVERAGE 0`, score 100%.
 Багшийн зааврын тусгай нөхцөлийн дагуу 100% болсон үед нэмэлт тестээр
 хоёр амьд мутант устгах боломжгүй: амьд мутант үлдээгүй.
 Учир нь насны хоёр талын зааг, invalid аргумент, weekend-ийн яг 20%,
 бүлгийн 9/10 зааг болон хосолсон тооцоог `@ParameterizedTest` шалгаж байна.
-Дахин шалгах ажиллагааны үр дүн [pit-after.txt](results/pit-after.txt)
-файлд бүртгэгдэнэ.
+PIT before (`29e7312`) болон after (`ec8583a`) дээр тестийн логик ижил тул хоёул 100%; нэмэлт өөрчлөлт хийгдсэн мэтээр тайлбарлаагүй. [pit-after.txt](results/pit-after.txt)-д бүрэн дахин ажиллуулсан лог байна.
+
+### JaCoCo ба Maven verify
+
+| Үе | Тест | Line coverage | Branch coverage | Нотолгоо |
+|---|---:|---:|---:|---|
+| Starter `b7a10ce` | 8/8 | 18/18 (100%) | 15/16 (93.75%) | [verify](results/mvn-verify-start.txt), [CSV](results/jacoco-start.csv) |
+| Red `32e3334` | 38/45 | — | — | [red](results/mvn-test-red.txt) |
+| Fixed `489b5e1` | 45/45 | 18/18 (100%) | 16/16 (100%) | [verify](results/mvn-verify-fixed.txt), [CSV](results/jacoco-fixed.csv) |
 
 ## 4. CI, Git workflow, review
 
 - CI: `.github/workflows/ci.yml` — `mvn -B verify` (Checkstyle, JUnit, JaCoCo >= 80%).
 - PIT: `.github/workflows/pit.yml` — GitHub Actions дахь бодит mutation analysis.
-- PR #1: [spec-first tests and fixes](https://github.com/MoonLigth247/Lab16/pull/1) — merged; улаан → ногоон түүхтэй.
+- PR #1: [spec-first tests and fixes](https://github.com/MoonLigth247/lab16-sqat/pull/1) — merged; улаан → ногоон түүхтэй.
 - PR #1 дээр `review-checklist.md`-ийн correctness/tests/design чиглэлтэй
   холбоотой 2 inline self-review comment бичсэн.
 - `scripts/capture-results.sh` — орон нутгийн үр дүнг `tee`-ээр хадгалах скрипт.
-- Branch protection болон direct-push rejection-ийг GitHub Settings дээр тусад нь
-  баталгаажуулах шаардлагатай; одоогоор бүртгэгдсэн нотолгоо байхгүй.
+- [Protect main ruleset](https://github.com/MoonLigth247/lab16-sqat/settings/rules/30004887) — Active; default branch, заавал PR, `build` status check, force push/устгал хориглосон, review conversation resolution шаардсан. Solo workflow тул required approvals = 0.
+- [direct-push-rejected.txt](results/direct-push-rejected.txt): бичих эрхтэй GitHub Actions token-оор `git push origin HEAD:refs/heads/main` туршихад GH013, exit code 1 гарсан; өмнөх ба дараах main SHA ижил.
 
 ## 5. Дүгнэлт
 
@@ -82,6 +95,4 @@ mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
 bash scripts/capture-results.sh
 ```
 
-**Баримтын бүрэн байдал:** GitHub Actions-ийн нотолгооны файлуудыг локал
-`tee` ажиллуулсан мэтээр тэмдэглээгүй. Оюутны локал хувилбар, анхны PIT/JaCoCo,
-direct-push rejected лог зэрэг байхгүй нотолгоог зохиож нэмээгүй.
+**Баримтын бүрэн байдал:** [Evidence workflow #1](https://github.com/MoonLigth247/lab16-sqat/actions/runs/50537217244)-д эх commit-уудыг тус тусад нь checkout хийж Maven-ийн бүх stdout/stderr-ийг `tee`-ээр хадгалсан. CSV-уудыг бодитоор үүссэн JaCoCo report-оос хуулсан. Энэ нь GitHub Actions runner-ийн терминалын лог бөгөөд оюутны хувийн компьютерийн лог биш. Capture workflow код [b30bebf](https://github.com/MoonLigth247/lab16-sqat/commit/b30bebf71d9b33984db1a7fdf24502be3018a337)-д хадгалагдсан; нэг удаагийн push-probe ажил дууссан тул workflow-ийг идэвхгүй болгосон. Commit-уудын огноог өөрчлөөгүй.
