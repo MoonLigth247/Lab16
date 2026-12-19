@@ -1,10 +1,8 @@
-Environment: GitHub Actions runner (not student computer)
-Run: https://github.com/MoonLigth247/lab16-sqat/actions/runs/50537217244
-openjdk version "17.0.21.1" 2026-11-17
-OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
-OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
-Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
-Maven home: /usr/share/apache-maven-3.9.15
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+[1mApache Maven 3.9.9[m
+Maven home: /usr/share/maven
 Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
-Default locale: en, platform encoding: UTF-8
-OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.122+deb13-amd64", arch: "amd64", family: "unix"
